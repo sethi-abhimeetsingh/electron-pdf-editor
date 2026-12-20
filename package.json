@@ -1,0 +1,22 @@
+{
+  "name": "electron-pdf-editor",
+  "version": "1.0.0",
+  "description": "Standalone desktop Electron PDF editor powered by pdf-lib",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "electron",
+    "pdf",
+    "pdf-lib",
+    "editor"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}
