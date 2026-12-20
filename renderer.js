@@ -103,19 +103,28 @@ bannerClose.addEventListener('click', hideBanner);
 
 btnOpen.addEventListener('click', async () => {
   hideBanner();
-  const res = await window.pdfApi.openPdf();
-  if (res.canceled) return;
-  if (res.error) {
-    showBanner(res.error, 'error');
-    return;
-  }
+  try {
+    const res = await window.pdfApi.openPdf();
+    if (!res) {
+      showBanner('Failed to open the selected file.', 'error');
+      return;
+    }
+    if (res.canceled) return;
+    if (res.error) {
+      showBanner(res.error, 'error');
+      return;
+    }
 
-  hasDocument = true;
-  pages = res.pages;
-  selectedIndices = new Set();
-  docName.textContent = res.fileName;
-  renderPages();
-  showBanner(`Opened "${res.fileName}" (${res.pageCount} pages).`, 'info');
+    hasDocument = true;
+    pages = res.pages;
+    selectedIndices = new Set();
+    docName.textContent = res.fileName;
+    renderPages();
+    showBanner(`Opened "${res.fileName}" (${res.pageCount} pages).`, 'info');
+  } catch (err) {
+    console.error('Error opening PDF:', err);
+    showBanner(err?.message || 'Failed to open the selected file.', 'error');
+  }
 });
 
 btnAppend.addEventListener('click', async () => {

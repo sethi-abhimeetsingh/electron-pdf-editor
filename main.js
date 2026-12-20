@@ -65,14 +65,18 @@ async function loadPdfFromPath(filePath) {
 }
 
 ipcMain.handle('pdf:open', async () => {
-  const result = await dialog.showOpenDialog(mainWindow, {
+  const targetWindow = BrowserWindow.getFocusedWindow() || mainWindow;
+  const dialogOptions = {
     title: 'Open PDF File',
     properties: ['openFile'],
     filters: [
       { name: 'PDF Files', extensions: ['pdf'] },
       { name: 'All Files', extensions: ['*'] }
     ]
-  });
+  };
+  const result = targetWindow
+    ? await dialog.showOpenDialog(targetWindow, dialogOptions)
+    : await dialog.showOpenDialog(dialogOptions);
 
   if (result.canceled || result.filePaths.length === 0) {
     return { canceled: true };
@@ -92,6 +96,7 @@ ipcMain.handle('pdf:open', async () => {
       pages: getPageSummaries(currentPdfDoc)
     };
   } catch (err) {
+    console.error('Failed to open PDF:', err);
     return {
       canceled: false,
       error: err.message || 'Failed to open the selected file.'
